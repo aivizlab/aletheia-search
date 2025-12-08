@@ -1,0 +1,19 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    environment:
+      - INSTANCE_NAME=research-portal
+      - BASE_URL=http://localhost:8080/
+      - UWSGI_WORKERS=2
+    networks:
+      - searxng-net
+    restart: unless-stopped
+
+networks:
+  searxng-net:
+    driver: bridge

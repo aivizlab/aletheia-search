@@ -1,0 +1,96 @@
+general:
+  debug: false
+  instance_name: "Research Portal Search"
+
+server:
+  port: 8080
+  bind_address: "0.0.0.0"  # <-- Changed from 127.0.0.1 to allow external access
+  secret_key: "REPLACE_WITH_A_STRONG_SECRET_KEY"  # Change this in production!
+  base_url: false
+  image_proxy: false
+  http_protocol_version: "1.0"
+  method: "GET"
+
+search:
+  safe_search: 1
+  autocomplete: "google"
+  default_lang: "en"
+  ban_time_on_fail: 5
+  max_ban_time_on_fail: 120
+
+ui:
+  static_path: ""
+  templates_path: ""
+  default_theme: "simple"
+  default_locale: "en"
+  results_on_new_tab: false
+
+engines:
+  - name: google
+    engine: google
+    shortcut: g
+    disabled: false
+
+  - name: duckduckgo
+    engine: duckduckgo
+    shortcut: ddg
+    disabled: false
+
+  - name: bing
+    engine: bing
+    shortcut: b
+    disabled: true  # Enable and add API key if you have one
+    # api_key: "your_bing_api_key"  # Uncomment and add your key
+
+  - name: wikipedia
+    engine: wikipedia
+    shortcut: w
+    disabled: false
+
+outgoing:
+  request_timeout: 3.0
+  max_request_timeout: 10.0
+  pool_connections: 100
+  pool_maxsize: 10
+
+redis:
+  url: false
+
+categories_as_tabs:
+  general: true
+  images: true
+  news: true
+
+categories:
+  general:
+    - name: "General"
+      engines:
+        - google
+        - duckduckgo
+
+  images:
+    - name: "Images"
+      engines:
+        - google images
+
+  news:
+    - name: "News"
+      engines:
+        - google news
+
+formats:
+  - html
+  - json  # Required for API access
+  - csv
+  - rss
+
+enabled_plugins:
+  - 'Hash plugin'
+  - 'Search on category select'
+  - 'Self Informations'
+  - 'Tracker URL remover'
+
+doi_resolvers:
+  sci-hub.se: 'https://sci-hub.se/'
+
+default_doi_resolver: 'sci-hub.se'
